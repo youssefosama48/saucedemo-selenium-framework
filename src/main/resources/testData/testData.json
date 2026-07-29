@@ -1,0 +1,21 @@
+{
+  "validlogin": {
+    "username": "standard_user",
+    "password": "secret_sauce"
+  },
+  "invalidlogin": {
+    "username": "locked_out_user",
+    "password": "secret_sau"
+  },
+  "errorMsgs" : {
+    "invalidCredentials": "Epic sadface: Username and password do not match any user in this service",
+    "lockedOutUser": "Epic sadface: Sorry, this user has been locked out.",
+    "emptyUsername": "Epic sadface: Username is required",
+    "emptyPassword": "Epic sadface: Password is required"
+  },
+  "inventoryPage": {
+    "logo": "Swag Labs",
+    "title": "Products",
+    "itemCount": 6
+  }
+}
