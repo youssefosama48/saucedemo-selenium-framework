@@ -17,5 +17,11 @@
     "logo": "Swag Labs",
     "title": "Products",
     "itemCount": 6
-  }
+  },
+
+  "cartProducts": [
+    "Sauce Labs Backpack",
+    "Sauce Labs Bolt T-Shirt",
+    "Sauce Labs Onesie"
+  ]
 }

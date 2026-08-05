@@ -11,10 +11,7 @@ public class InventoryTests extends BaseTest {
 
     @Test
     public void verifyInventoryPageElements () {
-        InventoryPage inventory = new LoginPage(driver).loginWithValidCredentials(
-                new JsonReader("testData").getJsonData("validlogin.username"),
-                new JsonReader("testData").getJsonData("validlogin.password")
-        );
+        InventoryPage inventory = new LoginPage(driver).loginWithValidCredentials();
         Assert.assertTrue(inventory.isUrlCorrect());
         Assert.assertTrue(inventory.isCartIconDisplayed());
         Assert.assertEquals(inventory.getInventoryPageTitle(), new JsonReader("testData").getJsonData("inventoryPage.title"));

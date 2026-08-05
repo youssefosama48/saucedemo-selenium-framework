@@ -17,7 +17,7 @@ public class InventoryPage extends BasePage {
     private By inventoryItems = By.cssSelector("[data-test='inventory-item']");
 
     public InventoryPage (WebDriver driver) {
-        this.driver = driver;
+        super(driver);
         this.wait = new WaitUtil(driver);
     }
 
@@ -36,5 +36,9 @@ public class InventoryPage extends BasePage {
 
     public boolean isCartIconDisplayed () {
         return driver.findElement(By.className("shopping_cart_link")).isDisplayed();
+    }
+
+    public InventoryPage addProductToCart(String productName) {
+
     }
 }

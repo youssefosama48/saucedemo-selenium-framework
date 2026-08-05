@@ -5,6 +5,8 @@ import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
 import java.io.FileReader;
+import java.util.ArrayList;
+import java.util.List;
 
 public class JsonReader {
     private final String TEST_DATA_PATH = "src/main/resources/testData/";
@@ -23,23 +25,13 @@ public class JsonReader {
         }
     }
 
-    public String getJsonData(String jsonPath) {
+    public <T> T getJsonData(String jsonPath) {
         try {
             return JsonPath.read(jsonReader, jsonPath);
-        }
-        catch (Exception e) {
-            System.out.println("Error while reading from json file");
-            return "";
-        }
-    }
-
-    public int getJsonInt(String jsonPath) {
-        try {
-            return JsonPath.read(jsonReader, jsonPath);
-        }
-        catch (Exception e) {
-            System.out.println("Error while reading from json file");
-            return 0;
+        } catch (Exception e) {
+            throw new RuntimeException(
+                    "Failed to read JSON path: " + jsonPath +
+                            " from file: " + jsonFileName, e);
         }
     }
 }

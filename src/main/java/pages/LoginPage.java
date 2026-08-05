@@ -3,6 +3,7 @@ package pages;
 import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import utils.JsonReader;
 import utils.WaitUtil;
 
 public class LoginPage extends BasePage {
@@ -18,7 +19,7 @@ public class LoginPage extends BasePage {
     private By errorMsg = By.cssSelector("[data-test=\"error\"]");
 
     public LoginPage (WebDriver driver) {
-        this.driver = driver;
+        super(driver);
         this.wait = new WaitUtil(driver);
     }
 
@@ -37,9 +38,9 @@ public class LoginPage extends BasePage {
         return new InventoryPage(driver);
     }
 
-    public InventoryPage loginWithValidCredentials (String username, String password) {
-        enterUsername(username);
-        enterPassword(password);
+    public  InventoryPage loginWithValidCredentials () {
+        enterUsername(new JsonReader("testData").getJsonData("validlogin.username"));
+        enterPassword(new JsonReader("testData").getJsonData("validlogin.password"));
         return clickLoginButton();
     }
 
