@@ -4,13 +4,10 @@ import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import utils.WaitUtil;
 
 import java.util.List;
 
 public class InventoryPage extends BasePage {
-
-    private WaitUtil wait;
 
     //Inventory page locators
     private By InventoryPageTitle = By.className("title");
@@ -18,11 +15,10 @@ public class InventoryPage extends BasePage {
 
     public InventoryPage (WebDriver driver) {
         super(driver);
-        this.wait = new WaitUtil(driver);
     }
 
     public String getInventoryPageTitle() {
-        return wait.waitForVisibility(InventoryPageTitle).getText();
+        return waitUtil.waitForVisibility(InventoryPageTitle).getText();
     }
 
 
@@ -39,6 +35,48 @@ public class InventoryPage extends BasePage {
     }
 
     public InventoryPage addProductToCart(String productName) {
+        WebElement addToCartBtn = driver.findElement(
+                By.xpath("//div[@class='inventory_item_name ' and text()='" + productName + "']" +
+                        "/ancestor::div[@class='inventory_item']" +
+                        "//button")
+        );
 
+        addToCartBtn.click();
+        return this;
+    }
+
+    public String getButtonText(String itemName) {
+        WebElement button = driver.findElement(
+                By.xpath("//div[@data-test='inventory-item-name' and normalize-space()='" + itemName + "']" +
+                        "/ancestor::div[@class='inventory_item']" +
+                        "//button")
+        );
+
+        return button.getText();
+    }
+
+    private By itemPriceLocator(String itemName) {
+        return By.xpath(
+                "//div[@data-test='inventory-item-name' and normalize-space()='" + itemName + "']" +
+                        "/ancestor::div[@class='inventory_item']" +
+                        "//div[@class='inventory_item_price']");
+    }
+
+    public double getItemPrice(String itemName) {
+        String priceText = driver.findElement(itemPriceLocator(itemName)).getText();
+        return Double.parseDouble(priceText.replace("$", ""));
+    }
+
+    public double calculateExpectedTotal(List<String> productNames) {
+        double total = 0;
+
+        for (String product : productNames) {
+            total += getItemPrice(product);
+        }
+        return total;
+    }
+
+    public String getNumberOnCartIcon() {
+        return driver.findElement(cartBage).getText();
     }
 }

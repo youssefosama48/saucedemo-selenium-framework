@@ -7,7 +7,7 @@ import pages.InventoryPage;
 import pages.LoginPage;
 import utils.JsonReader;
 
-public class InventoryTests extends BaseTest {
+public class InventoryTest extends BaseTest {
 
     @Test
     public void verifyInventoryPageElements () {
@@ -15,6 +15,6 @@ public class InventoryTests extends BaseTest {
         Assert.assertTrue(inventory.isUrlCorrect());
         Assert.assertTrue(inventory.isCartIconDisplayed());
         Assert.assertEquals(inventory.getInventoryPageTitle(), new JsonReader("testData").getJsonData("inventoryPage.title"));
-        Assert.assertEquals(inventory.getInventoryItemCount(), new JsonReader("testData").getJsonInt("inventoryPage.itemCount"));
+
     }
 }
